@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerador de Avaliação para Lojas - MultiCD</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Gerador de Avaliação para Lojas MultiCD</h1>
+        <p>Responda ao questionário abaixo para gerar uma análise de compatibilidade instantânea para a loja.</p>
+    </header>
+    <main class="container">
+        
+        <form id="questionnaire" class="card">
+            <h2>Questionário de Avaliação</h2>
+
+            <div class="question-block">
+                <label>1. Como a loja gerencia estoque, pedidos e emissão de NFe (ERP)?</label>
+                <div class="option">
+                    <input type="radio" id="erp-nao" name="erp" value="nao">
+                    <label for="erp-nao">Não utiliza ERP/HUB (gestão manual ou planilha)</label>
+                </div>
+                <div class="option">
+                    <input type="radio" id="erp-compativel" name="erp" value="compativel">
+                    <label for="erp-compativel">Utiliza um ERP compatível (Bling, M8, Winthor)</label>
+                </div>
+                <div class="option">
+                    <input type="radio" id="erp-incompativel" name="erp" value="incompativel">
+                    <label for="erp-incompativel">Utiliza outro ERP que não está na lista</label>
+                </div>
+                <input type="text" id="erp-name" class="details-input" placeholder="Qual o nome do ERP? Ex: Junsoft, Siger, Tiny">
+            </div>
+
+            <div class="question-block">
+                <label>2. Qual sistema a loja utiliza para emitir etiquetas de frete?</label>
+                <div class="option">
+                    <input type="radio" id="etiqueta-compatibilizando" name="etiqueta" value="compatibilizando">
+                    <label for="etiqueta-compatibilizando">Tray Envios, Melhor Envio, Frenet ou Frete Rápido</label>
+                </div>
+                <div class="option">
+                    <input type="radio" id="etiqueta-outro" name="etiqueta" value="outro">
+                    <label for="etiqueta-outro">Outro sistema</label>
+                </div>
+                <div class="option">
+                    <input type="radio" id="etiqueta-manual" name="etiqueta" value="manual">
+                    <label for="etiqueta-manual">Não utiliza sistema / Manualmente / ERP</label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <label>3. A loja utilizará quais tipos de formas de entrega?</label>
+                <div class="option">
+                    <input type="checkbox" id="shipping-gateway" name="shipping-gateway" value="sim">
+                    <label for="shipping-gateway">Gateways de Frete ou Integrações Diretas (Ex: Correios, Jadlog)</label>
+                </div>
+                <div class="option">
+                    <input type="checkbox" id="shipping-intl" name="shipping-intl" value="sim">
+                    <label for="shipping-intl">Frete internacional</label>
+                </div>
+                <div class="option">
+                    <input type="checkbox" id="shipping-drop" name="shipping-drop" value="sim">
+                    <label for="shipping-drop">Dropshipping</label>
+                </div>
+                <div class="option">
+                    <input type="checkbox" id="shipping-table" name="shipping-table" value="sim">
+                    <label for="shipping-table">Tabelas de frete / Retirada</label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <label>4. A loja vende em Marketplaces?</label>
+                <div class="option">
+                    <input type="radio" id="marketplace-sim" name="marketplace" value="sim">
+                    <label for="marketplace-sim">Sim</label>
+                </div>
+                <div class="option">
+                    <input type="radio" id="marketplace-nao" name="marketplace" value="nao">
+                    <label for="marketplace-nao">Não</label>
+                </div>
+                 <input type="text" id="marketplace-name" class="details-input" placeholder="Quais? Ex: Mercado Livre, Shopee">
+            </div>
+
+             <div class="question-block">
+                <label>5. A loja utiliza recursos B2B?</label>
+                <div class="option">
+                    <input type="radio" id="b2b-sim" name="b2b" value="sim">
+                    <label for="b2b-sim">Sim, utiliza recursos como perfis de cliente e configurações de frete</label>
+                </div>
+                <div class="option">
+                    <input type="radio" id="b2b-nao" name="b2b" value="nao">
+                    <label for="b2b-nao">Não</label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <label>6. Sobre Impostos, a loja pretende repassar os valores ao cliente final no carrinho?</label>
+                <div class="option">
+                    <input type="radio" id="impostos-sim" name="impostos" value="sim">
+                    <label for="impostos-sim">Sim, pretendemos exibir os impostos no checkout</label>
+                </div>
+                <div class="option">
+                    <input type="radio" id="impostos-nao" name="impostos" value="nao">
+                    <label for="impostos-nao">Não, os impostos já estão embutidos no preço</label>
+                </div>
+            </div>
+
+            <button type="button" id="clear-button" class="clear-button">Limpar Formulário</button>
+
+        </form>
+        
+        <section id="evaluation-result" class="card">
+            <h2>Análise Gerada</h2>
+            <div id="evaluation-content">
+                <p class="placeholder">A avaliação da loja aparecerá aqui assim que você começar a responder o questionário.</p>
+            </div>
+            <button id="copy-button">Copiar Análise</button>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
