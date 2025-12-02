@@ -8,6 +8,7 @@
     --text-color: #333;
     --border-color: #dee2e6;
     --placeholder-color: #888;
+    --danger-color: #dc3545; /* Cor vermelha para avisos */
 }
 
 body {
@@ -181,8 +182,8 @@ h2 {
 /* Estilo para o botão de Limpar */
 .clear-button {
     background-color: transparent;
-    color: #dc3545; /* Vermelho "danger" */
-    border: 2px solid #dc3545;
+    color: var(--danger-color);
+    border: 2px solid var(--danger-color);
     padding: 10px 20px;
     border-radius: 5px;
     cursor: pointer;
@@ -194,6 +195,18 @@ h2 {
 }
 
 .clear-button:hover {
-    background-color: #dc3545;
+    background-color: var(--danger-color);
     color: white;
+}
+
+/* Classe para texto de aviso em vermelho */
+.text-danger {
+    color: var(--danger-color);
+    font-weight: 600;
+}
+
+/* Ajuste para o texto de perigo dentro do label da opção */
+.option label .text-danger {
+    font-weight: 500;
+    margin-left: 5px;
 }

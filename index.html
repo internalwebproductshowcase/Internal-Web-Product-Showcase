@@ -9,7 +9,9 @@
 <body>
     <header>
         <h1>Gerador de Avaliação para Lojas MultiCD</h1>
-        <p>Responda ao questionário abaixo para gerar uma análise de compatibilidade instantânea para a loja.</p>
+        <p>Responda ao questionário abaixo para gerar uma análise de compatibilidade instantânea para a loja.
+            <br><strong>Considere os recursos que a loja já utiliza ou pretende utilizar.</strong>
+        </p>
     </header>
     <main class="container">
         
@@ -23,12 +25,20 @@
                     <label for="erp-nao">Não utiliza ERP/HUB (gestão manual ou planilha)</label>
                 </div>
                 <div class="option">
+                    <input type="radio" id="erp-emissor-tray" name="erp" value="emissor-tray">
+                    <label for="erp-emissor-tray">Emissor de Notas Tray</label>
+                </div>
+                <div class="option">
                     <input type="radio" id="erp-compativel" name="erp" value="compativel">
                     <label for="erp-compativel">Utiliza um ERP compatível (Bling, M8, Winthor)</label>
                 </div>
                 <div class="option">
                     <input type="radio" id="erp-incompativel" name="erp" value="incompativel">
                     <label for="erp-incompativel">Utiliza outro ERP que não está na lista</label>
+                </div>
+                <div class="option">
+                    <input type="radio" id="erp-risco" name="erp" value="risco">
+                    <label for="erp-risco">Utiliza um ERP Não Compatível e mesmo assim desejo prosseguir <span class="text-danger">-(Alternativa Não Recomendada)</span></label>
                 </div>
                 <input type="text" id="erp-name" class="details-input" placeholder="Qual o nome do ERP? Ex: Junsoft, Siger, Tiny">
             </div>
@@ -53,7 +63,7 @@
                 <label>3. A loja utilizará quais tipos de formas de entrega?</label>
                 <div class="option">
                     <input type="checkbox" id="shipping-gateway" name="shipping-gateway" value="sim">
-                    <label for="shipping-gateway">Gateways de Frete ou Integrações Diretas (Ex: Correios, Jadlog)</label>
+                    <label for="shipping-gateway">Gateways de Frete (Ex: Tray Envios, Frenet ...) ou Transportadoras (Ex: Jadlog)</label>
                 </div>
                 <div class="option">
                     <input type="checkbox" id="shipping-intl" name="shipping-intl" value="sim">
@@ -65,7 +75,7 @@
                 </div>
                 <div class="option">
                     <input type="checkbox" id="shipping-table" name="shipping-table" value="sim">
-                    <label for="shipping-table">Tabelas de frete / Retirada</label>
+                    <label for="shipping-table">Tabelas de frete / Retirada / Correios (Nacional)</label>
                 </div>
             </div>
 
