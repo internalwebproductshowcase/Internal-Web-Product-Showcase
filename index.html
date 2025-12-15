@@ -80,14 +80,18 @@
             </div>
 
             <div class="question-block">
-                <label>4. A loja vende em Marketplaces?</label>
+                <label>4. Quais os canais de venda da loja?</label>
                 <div class="option">
-                    <input type="radio" id="marketplace-sim" name="marketplace" value="sim">
-                    <label for="marketplace-sim">Sim</label>
+                    <input type="radio" id="channel-store" name="sales_channel" value="store_only">
+                    <label for="channel-store">Apenas na Loja virtual</label>
                 </div>
                 <div class="option">
-                    <input type="radio" id="marketplace-nao" name="marketplace" value="nao">
-                    <label for="marketplace-nao">Não</label>
+                    <input type="radio" id="channel-mixed" name="sales_channel" value="mixed">
+                    <label for="channel-mixed">Loja virtual e Marketplace</label>
+                </div>
+                <div class="option">
+                    <input type="radio" id="channel-marketplace" name="sales_channel" value="marketplace_only">
+                    <label for="channel-marketplace">Apenas Marketplace</label>
                 </div>
                  <input type="text" id="marketplace-name" class="details-input" placeholder="Quais? Ex: Mercado Livre, Shopee">
             </div>

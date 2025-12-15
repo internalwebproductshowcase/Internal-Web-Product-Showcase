@@ -25,7 +25,7 @@ document.addEventListener('DOMContentLoaded', () => {
         erp: {
             nao: {
                 title: 'Gestão de Estoque (Sem ERP)',
-                text: `É possível iniciar a operação com o MultiCD sem integrar a loja a um ERP, pois o aplicativo funcionará normalmente. Contudo, é fundamental que toda a operação permaneça sem um ERP até que seja escolhida uma solução compatível. Conectar um sistema não homologado pode causar falhas graves de estoque e faturamento.`,
+                text: `Você pode iniciar sua operação com o MultiCD sem integrar sua loja a um ERP, pois o aplicativo funcionará normalmente. Contudo, é fundamental que toda a operação permaneça sem um ERP até que você escolha uma solução compatível. Conectar um sistema não homologado pode causar falhas graves de estoque e faturamento.`,
                 subItems: []
             },
             'emissor-tray': {
@@ -38,7 +38,7 @@ document.addEventListener('DOMContentLoaded', () => {
             },
             compativel: {
                 title: 'Integração com ERP (Compatível)',
-                text: `A loja utiliza um ERP que possui integração com o aplicativo. Atualmente existem 3 ERPs adequados ao Multi CD que são: 
+                text: `Sua loja utiliza um ERP que possui integração com nosso aplicativo. Atualmente temos 3 ERPs adequados ao Multi CD que são: 
 <a href="${blingLink}" target="_blank">Bling</a>; 
 <a href="${m8Link}" target="_blank">M8 CLOUD (M8 Sistemas)</a> e 
 <a href="${winthorLink}" target="_blank">Winthor (CM Soluções)</a>`,
@@ -51,12 +51,11 @@ document.addEventListener('DOMContentLoaded', () => {
                     `A atualização de estoque, que deve ocorrer individualmente por CD.`,
                     `A importação de pedidos, que precisa reconhecer pedidos divididos (split).`,
                     `A emissão de NFe, que deve consultar a origem de cada envio para usar o CNPJ correto.`,
-                    `Recomenda-se enviar a documentação de APIs para que a equipe do ERP avalie a implementação: <a href="${apiLink}" target="_blank">Documentação das APIs para integração</a>`
+                    `Recomendamos enviar nossa documentação de APIs para que eles avaliem a implementação: <a href="${apiLink}" target="_blank">Documentação das APIs para integração</a>`
                 ]
             }),
             risco: {
                 title: 'Ativação com ERP Não Compatível (Ciente dos Riscos)',
-                // TEXTO ALTERADO: "Podemos liberar..." -> "É possível utilizar..."
                 text: `<span class="text-danger">(Alternativa Não Recomendada)</span> É possível utilizar a função, mas é fundamental estar ciente dos riscos e limitações. A alternativa recomendada é interromper as atualizações de estoque do seu ERP e gerenciar tudo manualmente pela plataforma MultiCD. Continuar com o ERP não adaptado enviando dados causará os seguintes problemas:`,
                 subItems: [
                     `<strong>Inconsistência Grave de Estoque:</strong> O ERP não consegue direcionar a quantidade para um Centro de Distribuição (CD) específico. Por exemplo: Se um produto tem 10 unidades (5 no CD A e 5 no CD B), e o ERP envia uma atualização para "2 unidades", o sistema não sabe de qual CD (A ou B) deve deduzir o estoque, criando um impasse. O contrário também é problemático: se o ERP aumenta o estoque para 20, ele cria um "estoque fantasma" de 10 unidades sem uma origem definida. Isso pode gerar problemas na inteligência de onde estão os estoques, afetando o cálculo de frete e a disponibilidade de produtos.`,
@@ -64,7 +63,6 @@ document.addEventListener('DOMContentLoaded', () => {
                     `<strong>Possíveis erros fiscais na Emissão de NF:</strong> O ERP poderá gerar uma única nota fiscal do CNPJ/endereço padrão, ignorando a origem fiscal correta de cada CD, o que pode gerar problemas tributários.`,
                     `<strong>Geração Incorreta de Etiquetas:</strong> O sistema poderá gerar etiquetas com o endereço da origem do envio incorretamente para cada respectiva origem de um pedido, pois a origem pode variar entre os CDs.`,
                     `<strong>Riscos Imprevistos:</strong> Entre outras rotinas que seu ERP/Hub pode ter que podem ser impactadas, pois não é possível prever todos os cenários.`,
-                    // TEXTO ALTERADO: Mudança de "Formalização por email" para "Responsabilidade do Lojista"
                     `<strong>Responsabilidade do Lojista:</strong> Ao prosseguir com esta configuração, o lojista declara estar ciente dos riscos citados e assume total responsabilidade por eventuais inconsistências de dados, falhas de estoque e problemas fiscais decorrentes da utilização de um sistema não homologado.`
                 ]
             }
@@ -73,7 +71,6 @@ document.addEventListener('DOMContentLoaded', () => {
         etiqueta: {
             compatibilizando: {
                 title: 'Emissão de Etiquetas',
-                // TEXTO ALTERADO: "não temos previsão" -> "não há previsão"
                 text: `As etiquetas para (Tray Envios, Melhor Envio, Frenet ou Frete Rápido) estão em fase de compatibilização, e ainda não há uma previsão de quando será concluído.`,
                 subItems: []
             },
@@ -102,7 +99,6 @@ Caso utilize um hub de fretes (como Frenet, Melhor Envio, etc.), além desta val
             },
             drop: {
                 title: 'Formas de Envio (Dropshipping)',
-                // TEXTO ALTERADO: Adicionado instrução para contato
                 text: `É necessário entender melhor a intenção de uso do MultiCD em conjunto com o modelo de dropshipping, pois podem existir incompatibilidades. Entre em contato com nossa equipe para saber mais detalhes antes de prosseguir.
 O Dropshipping Nacional (Operação Triangular), onde fornecedores nacionais emitem nota e fazem o envio, é mais compatível com o MultiCD, permitindo tratar cada fornecedor como um CD.`,
                 subItems: []
@@ -110,7 +106,8 @@ O Dropshipping Nacional (Operação Triangular), onde fornecedores nacionais emi
         },
         
         marketplace: {
-            sim: {
+            // TEXTO ATUALIZADO
+            warning: {
                 title: 'Vendas via Marketplace',
                 text: `O aplicativo possui limitações importantes relacionadas ao marketplace. A baixa de estoque de vendas realizadas em canais externos ocorrerá SEMPRE no CD principal, independentemente de onde o estoque físico esteja. É crucial revisar o documento com todas as limitações para validar se a operação faz sentido para a loja.
 <a href="${disclaimerLink}" target="_blank">Disclaimer de Limitações V3 - MultiCD [Beta]</a>`,
@@ -121,7 +118,6 @@ O Dropshipping Nacional (Operação Triangular), onde fornecedores nacionais emi
         b2b: {
             sim: {
                 title: 'Recursos B2B',
-                // TEXTO ALTERADO: Adicionado instrução para contato
                 text: `Alguns aplicativos de B2B (como perfis de cliente e configurações de frete) ainda não estão compatibilizados para o funcionamento em conjunto com o MultiCD. Entre em contato com nossa equipe para saber mais detalhes e validar a compatibilidade antes de prosseguir.`,
                 subItems: []
             }
@@ -130,7 +126,6 @@ O Dropshipping Nacional (Operação Triangular), onde fornecedores nacionais emi
         impostos: {
             sim: {
                 title: 'Recursos de Impostos',
-                // TEXTO ALTERADO: Adicionado instrução para contato
                 text: `O módulo de Impostos avançados da plataforma (com repasse de valores no checkout) ainda não é compatível com o MultiCD. Recomenda-se entrar em contato com nossa equipe para avaliar o cenário específico antes de prosseguir.`,
                 subItems: []
             }
@@ -180,9 +175,10 @@ O Dropshipping Nacional (Operação Triangular), onde fornecedores nacionais emi
         }
         // data['shipping-table'] é ignorado de propósito
 
-        // Marketplace
-        if (data.marketplace === 'sim') {
-            analysisPoints.push(textBlocks.marketplace.sim);
+        // Marketplace (LÓGICA ATUALIZADA)
+        // Se for "mixed" (Loja + Mkt) ou "marketplace_only" (Apenas Mkt), exibe o aviso
+        if (data.sales_channel === 'mixed' || data.sales_channel === 'marketplace_only') {
+            analysisPoints.push(textBlocks.marketplace.warning);
         }
 
         // B2B
@@ -227,8 +223,9 @@ O Dropshipping Nacional (Operação Triangular), onde fornecedores nacionais emi
             if (name === 'erp') {
                 inputs.erpName.style.display = (value === 'incompativel') ? 'block' : 'none';
             }
-            if (name === 'marketplace') {
-                inputs.marketplaceName.style.display = value === 'sim' ? 'block' : 'none';
+            // ATUALIZADO: Verifica o novo nome "sales_channel" e os novos valores
+            if (name === 'sales_channel') {
+                inputs.marketplaceName.style.display = (value === 'mixed' || value === 'marketplace_only') ? 'block' : 'none';
             }
         }
         
@@ -312,11 +309,14 @@ O Dropshipping Nacional (Operação Triangular), onde fornecedores nacionais emi
     const clearForm = () => {
         console.log('Limpando formulário...');
         questionnaireForm.reset();
+        
         inputs.erpName.style.display = 'none';
         inputs.marketplaceName.style.display = 'none';
+        
         generateEvaluation(); 
     };
 
+    // Adiciona os event listeners
     questionnaireForm.addEventListener('change', handleInputChange);
     questionnaireForm.addEventListener('keyup', handleInputChange);
     copyButton.addEventListener('click', copyToClipboard);
